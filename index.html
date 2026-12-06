@@ -153,6 +153,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Mulish:wght@700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    .flow-node, .step-card { cursor: pointer; transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease; }
+    .flow-node *, .step-card * { transition: color 250ms ease, background-color 250ms ease; }
+    .flow-node:focus-visible, .step-card:focus-visible { outline: 2px solid #A73A00; outline-offset: 2px; }
+    .flow-node.is-active, .step-card.is-active { background-color: #00374F !important; border-color: #00374F !important; }
+    .flow-node.is-active .node-title, .step-card.is-active .step-title { color: #FFFFFF !important; }
+    .flow-node.is-active .node-sub, .flow-node.is-active .node-metric,
+    .step-card.is-active .step-label, .step-card.is-active .step-body { color: #8AC0E4 !important; }
+    .flow-node.is-active .node-icon { background-color: #0A4F6E !important; color: #FFFFFF !important; }
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -261,59 +269,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="flex flex-col gap-3">
               <!-- Node 1 -->
-              <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+              <div tabindex="0" class="flow-node p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+                  <span class="node-icon w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_search</span>
                   </span>
                   <div class="flex flex-col">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sales &amp; CRM</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WhatsApp &amp; web leads logged and followed up</span>
+                    <span data-design-text-token="title-md" class="node-title font-title text-title-md text-light-on-surface">Sales &amp; CRM</span>
+                    <span data-design-text-token="body-sm" class="node-sub font-body text-body-sm text-light-on-surface-variant">WhatsApp &amp; web leads logged and followed up</span>
                   </div>
                 </div>
-                <span class="font-label text-label-sm text-success tabular-nums shrink-0">Auto-routed</span>
+                <span class="node-metric font-label text-label-sm text-success tabular-nums shrink-0">Auto-routed</span>
               </div>
 
               <!-- Node 2 -->
-              <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+              <div tabindex="0" class="flow-node p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary inline-flex items-center justify-center shrink-0">
+                  <span class="node-icon w-9 h-9 rounded bg-light-primary-container text-light-on-primary inline-flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
                   </span>
                   <div class="flex flex-col">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Inventory &amp; Purchasing</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stock thresholds &amp; supplier PO alerts</span>
+                    <span data-design-text-token="title-md" class="node-title font-title text-title-md text-light-on-surface">Inventory &amp; Purchasing</span>
+                    <span data-design-text-token="body-sm" class="node-sub font-body text-body-sm text-light-on-surface-variant">Stock thresholds &amp; supplier PO alerts</span>
                   </div>
                 </div>
-                <span class="font-label text-label-sm text-success tabular-nums shrink-0">0 stockouts</span>
+                <span class="node-metric font-label text-label-sm text-success tabular-nums shrink-0">0 stockouts</span>
               </div>
 
               <!-- Node 3 -->
-              <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+              <div tabindex="0" class="flow-node p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary inline-flex items-center justify-center shrink-0">
+                  <span class="node-icon w-9 h-9 rounded bg-light-secondary text-light-on-secondary inline-flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
                   </span>
                   <div class="flex flex-col">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finance &amp; Collections</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Scheduled invoicing &amp; payment reminders</span>
+                    <span data-design-text-token="title-md" class="node-title font-title text-title-md text-light-on-surface">Finance &amp; Collections</span>
+                    <span data-design-text-token="body-sm" class="node-sub font-body text-body-sm text-light-on-surface-variant">Scheduled invoicing &amp; payment reminders</span>
                   </div>
                 </div>
-                <span class="font-label text-label-sm text-light-secondary tabular-nums shrink-0">-8 hrs/wk</span>
+                <span class="node-metric font-label text-label-sm text-light-secondary tabular-nums shrink-0">-8 hrs/wk</span>
               </div>
 
               <!-- Node 4 -->
-              <div class="p-4 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-between gap-3">
+              <div tabindex="0" class="flow-node is-active p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary inline-flex items-center justify-center shrink-0">
+                  <span class="node-icon w-9 h-9 rounded bg-light-primary-container text-light-on-primary inline-flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
                   </span>
                   <div class="flex flex-col">
-                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Owner Live Dashboard</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Cash, orders, stock &amp; team SLA in one view</span>
+                    <span data-design-text-token="title-md" class="node-title font-title text-title-md text-light-on-surface">Owner Live Dashboard</span>
+                    <span data-design-text-token="body-sm" class="node-sub font-body text-body-sm text-light-on-surface-variant">Cash, orders, stock &amp; team SLA in one view</span>
                   </div>
                 </div>
-                <span class="font-label text-label-sm text-light-on-primary-container uppercase shrink-0">Real-time</span>
+                <span class="node-metric font-label text-label-sm text-light-primary uppercase shrink-0">Real-time</span>
               </div>
             </div>
           </div>
@@ -395,34 +403,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          <div class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">STEP 01</span>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Discovery meeting</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          <div tabindex="0" class="step-card h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="step-label font-label text-label-md text-light-secondary tabular-nums">STEP 01</span>
+            <h3 data-design-text-token="headline-sm" class="step-title font-headline text-headline-sm text-light-on-surface">Discovery meeting</h3>
+            <p data-design-text-token="body-md" class="step-body font-body text-body-md text-light-on-surface-variant">
               We sit with the people running your operations—sales, purchasing, HR, and finance—and map every workflow end to end.
             </p>
           </div>
 
-          <div class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">STEP 02</span>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Opportunity analysis</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          <div tabindex="0" class="step-card h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="step-label font-label text-label-md text-light-secondary tabular-nums">STEP 02</span>
+            <h3 data-design-text-token="headline-sm" class="step-title font-headline text-headline-sm text-light-on-surface">Opportunity analysis</h3>
+            <p data-design-text-token="body-md" class="step-body font-body text-body-md text-light-on-surface-variant">
               We pinpoint where time, margin, and accuracy are leaking, then rank each fix by business impact and speed to deploy.
             </p>
           </div>
 
-          <div class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">STEP 03</span>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Build &amp; implement</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          <div tabindex="0" class="step-card h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="step-label font-label text-label-md text-light-secondary tabular-nums">STEP 03</span>
+            <h3 data-design-text-token="headline-sm" class="step-title font-headline text-headline-sm text-light-on-surface">Build &amp; implement</h3>
+            <p data-design-text-token="body-md" class="step-body font-body text-body-md text-light-on-surface-variant">
               We configure and connect the right AI tools directly into the systems your team already uses—zero rip-and-replace.
             </p>
           </div>
 
-          <div class="h-full p-6 rounded-lg bg-light-primary text-light-on-primary flex flex-col gap-4">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container tabular-nums">STEP 04</span>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">Training &amp; handover</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
+          <div tabindex="0" class="step-card is-active h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="step-label font-label text-label-md text-light-secondary tabular-nums">STEP 04</span>
+            <h3 data-design-text-token="headline-sm" class="step-title font-headline text-headline-sm text-light-on-surface">Training &amp; handover</h3>
+            <p data-design-text-token="body-md" class="step-body font-body text-body-md text-light-on-surface-variant">
               We train your team hands-on so they run the new workflows with confidence—and full ownership from day one.
             </p>
           </div>
@@ -685,6 +693,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </footer>
 
   <script>
+    (function () {
+      function makeSelectable(selector) {
+        var items = document.querySelectorAll(selector);
+        function activate(item) {
+          items.forEach(function (i) { i.classList.toggle('is-active', i === item); });
+        }
+        items.forEach(function (item) {
+          item.addEventListener('mouseenter', function () { activate(item); });
+          item.addEventListener('click', function () { activate(item); });
+          item.addEventListener('focus', function () { activate(item); });
+        });
+      }
+      makeSelectable('.flow-node');
+      makeSelectable('.step-card');
+    })();
+
     (function () {
       var selectedArea = 'Sales & Lead Follow-up';
       var chips = document.querySelectorAll('.bottleneck-chip');
