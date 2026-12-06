@@ -1,575 +1,737 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
-<meta name="theme-color" content="#F3F5F8">
-<meta name="darkreader-lock">
-<title>Fixxovate — End-to-end business process automation for UAE SMEs</title>
-<meta name="description" content="Fixxovate maps and automates end-to-end business operations — sales, inventory, HR, purchasing, finance, and customer support — for UAE SMEs using applied AI.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Fixxovate — End-to-end business process automation for UAE SMEs">
-<meta property="og:description" content="We map your whole business, then automate what's slowing it down. Sales, inventory, HR, purchasing, finance, and support — all in scope.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B6FE0'/%3E%3Cstop offset='0.55' stop-color='%231E9E85'/%3E%3Cstop offset='1' stop-color='%23C68A2E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='16' fill='url(%23g)'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F3F5F8;
-    --panel:#FFFFFF;
-    --panel-2:#EDF0F4;
-    --line: rgba(18,22,31,0.09);
-    --line-2: rgba(18,22,31,0.16);
-    --text:#12161F;
-    --dim:#5C6577;
-    --dim-2:#8A93A6;
-    --blue:#3B6FE0;
-    --teal:#1E9E85;
-    --gold:#C68A2E;
-    --grad: linear-gradient(120deg, var(--blue), var(--teal) 52%, var(--gold));
-    --radius:14px;
-  }
-  /* Defense in depth: if a user agent ignores `color-scheme: light only` below,
-     force the same light values under OS/browser dark mode so nothing silently
-     swaps to a dark palette outside the deliberate .dark-section blocks. */
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#F3F5F8; --panel:#FFFFFF; --panel-2:#EDF0F4;
-      --line: rgba(18,22,31,0.09); --line-2: rgba(18,22,31,0.16);
-      --text:#12161F; --dim:#5C6577; --dim-2:#8A93A6;
-    }
-  }
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;
-    color-scheme:light only;
-    background:#F3F5F8;
-  }
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Manrope',sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}
-  }
-  ::selection{background:var(--blue);color:#fff;}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
-  @media (max-width:640px){.wrap{padding:0 20px;}}
-  a{color:inherit;}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px;}
-  img{max-width:100%;display:block;}
-
-  /* ---------- dark section theming ----------
-     Redeclares the same semantic variables (--bg, --panel, --text, --dim, ...)
-     scoped to .dark-section so every component inside it (buttons, tags,
-     borders, headings) automatically resolves to a light-on-dark palette.
-     This is the mechanism that prevents dark-on-dark text: nothing inside a
-     dark block ever reads var(--text) and gets a dark color. */
-  .dark-section{
-    --bg:#0B1220;
-    --panel:#121A2C;
-    --panel-2:#182238;
-    --line: rgba(255,255,255,0.12);
-    --line-2: rgba(255,255,255,0.24);
-    --text:#F5F7FB;
-    --dim:#AEB8CF;
-    --dim-2:#7C87A3;
-    background:var(--bg);
-    color:var(--text);
-  }
-
-  header.nav{
-    position:sticky;top:0;z-index:60;
-    background:rgba(243,245,248,0.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:20px;}
-  .logo{
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:600;font-size:1.2rem;
-    display:flex;align-items:center;gap:9px;
-    text-decoration:none;color:var(--text);
-    flex-shrink:0;
-  }
-  .logo-dot{width:9px;height:9px;border-radius:50%;background:var(--grad);flex-shrink:0;}
-  .nav-links{display:flex;align-items:center;gap:30px;font-size:0.9rem;font-weight:500;}
-  .nav-links a{text-decoration:none;color:var(--dim);transition:color 0.15s ease;}
-  .nav-links a:hover{color:var(--text);}
-  .nav-right{display:flex;align-items:center;gap:14px;}
-  .nav-cta{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:0.85rem;font-weight:600;
-    text-decoration:none;color:#fff;
-    background:var(--grad);
-    padding:11px 20px;border-radius:6px;
-    white-space:nowrap;
-  }
-  .nav-toggle{
-    display:none;width:38px;height:38px;border-radius:6px;
-    border:1px solid var(--line-2);background:var(--panel);
-    align-items:center;justify-content:center;flex-direction:column;gap:4px;
-    cursor:pointer;padding:0;flex-shrink:0;
-  }
-  .nav-toggle span{width:16px;height:1.5px;background:var(--text);display:block;}
-  .mobile-nav{
-    display:none;max-height:0;overflow:hidden;
-    transition:max-height 0.25s ease;
-    border-top:1px solid var(--line);
-    background:var(--bg);
-  }
-  .mobile-nav.open{max-height:340px;}
-  .mobile-nav-inner{display:flex;flex-direction:column;gap:2px;padding-top:14px;padding-bottom:20px;}
-  .mobile-nav a{
-    text-decoration:none;color:var(--text);font-weight:500;font-size:0.95rem;
-    padding:12px 0;border-bottom:1px solid var(--line);
-  }
-  .mobile-nav .btn-primary{border:none;border-bottom:none;text-align:center;margin-top:12px;}
-  @media (max-width:820px){
-    .nav-links{display:none;}
-    .nav-toggle{display:flex;}
-    .mobile-nav{display:block;}
-  }
-
-  .hero{position:relative;padding:100px 0 84px;overflow:hidden;}
-  .glow{
-    position:absolute;top:-220px;left:50%;
-    transform:translateX(-50%);
-    width:900px;height:600px;
-    background:radial-gradient(closest-side, rgba(59,111,224,0.16), rgba(30,158,133,0.10) 45%, transparent 72%);
-    filter:blur(10px);
-    pointer-events:none;
-  }
-  .hero-inner{position:relative;text-align:center;max-width:780px;margin:0 auto;}
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--teal);
-    border:1px solid var(--line-2);
-    display:inline-block;padding:7px 14px;border-radius:100px;
-    margin-bottom:30px;
-    background:var(--panel);
-  }
-  h1.headline{
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:600;
-    font-size:clamp(2.2rem,5.4vw,3.5rem);
-    line-height:1.1;letter-spacing:-0.015em;
-    margin:0 0 24px;
-  }
-  .headline .grad-text{
-    color:var(--blue);
-    background:var(--grad);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;
-  }
-  .sub{
-    font-size:1.08rem;line-height:1.65;color:var(--dim);
-    max-width:56ch;margin:0 auto 40px;
-  }
-  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
-  .btn-primary{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;
-    color:#fff;background:var(--grad);
-    text-decoration:none;padding:15px 26px;border-radius:6px;
-    display:inline-block;
-  }
-  .btn-ghost{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;
-    color:var(--text);text-decoration:none;
-    border:1px solid var(--line-2);padding:14px 25px;border-radius:6px;
-    display:inline-block;
-  }
-  .hero-depts{
-    display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0;
-    font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;
-    color:var(--dim-2);text-transform:uppercase;
-  }
-  .hero-depts span{padding:0 12px;position:relative;}
-  .hero-depts span:not(:last-child)::after{content:"·";position:absolute;right:-2px;color:var(--line-2);}
-
-  section{padding:100px 0;border-top:1px solid var(--line);}
-  @media (max-width:640px){section{padding:72px 0;}}
-  .section-head{max-width:62ch;margin:0 auto 56px;text-align:center;}
-  .kicker{
-    font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;
-    text-transform:uppercase;color:var(--teal);margin:0 0 14px;
-  }
-  h2{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;
-    font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.16;margin:0 0 16px;
-  }
-  .section-head p{color:var(--dim);font-size:1.02rem;line-height:1.6;margin:0;}
-
-  /* scroll-reveal */
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.6s ease, transform 0.6s ease;}
-  .reveal.in-view{opacity:1;transform:none;}
-
-  .unlock-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-  }
-  @media (max-width:920px){.unlock-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:520px){.unlock-grid{grid-template-columns:1fr;}}
-  .unlock-item{background:var(--panel);padding:32px 22px;transition:box-shadow 0.2s ease;}
-  .unlock-item:hover{box-shadow:0 10px 30px rgba(18,22,31,0.06);position:relative;z-index:1;}
-  .ring{
-    width:38px;height:38px;border-radius:50%;
-    border:1.5px solid var(--line-2);
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:18px;position:relative;
-  }
-  .ring::after{
-    content:"";position:absolute;inset:-1.5px;border-radius:50%;
-    background:var(--grad);opacity:0.14;
-  }
-  .ring svg{width:16px;height:16px;position:relative;stroke:var(--text);}
-  .unlock-item h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;margin:0 0 8px;}
-  .unlock-item p{font-size:0.88rem;line-height:1.55;color:var(--dim);margin:0;}
-
-  .cycle-section{background:var(--panel-2);}
-  .cycle-layout{display:grid;grid-template-columns:0.95fr 1.05fr;gap:60px;align-items:center;}
-  @media (max-width:880px){.cycle-layout{grid-template-columns:1fr;}}
-  .cycle-wheel{
-    position:relative;aspect-ratio:1/1;max-width:400px;width:100%;margin:0 auto;
-    border-radius:50%;border:1px dashed var(--line-2);background:var(--panel);
-    box-shadow:0 20px 50px rgba(18,22,31,0.07);
-  }
-  .cycle-wheel::before{
-    content:"";position:absolute;inset:14%;border-radius:50%;
-    background:radial-gradient(closest-side, rgba(59,111,224,0.10), transparent 70%);
-  }
-  .cycle-center{
-    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    text-align:center;width:clamp(80px,26vw,120px);
-  }
-  .cycle-center .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);margin:0 auto 10px;}
-  .cycle-center .lbl{
-    font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;
-    text-transform:uppercase;color:var(--dim);line-height:1.4;
-  }
-  .cnode{position:absolute;transform:translate(-50%,-50%);width:clamp(96px,34vw,150px);text-align:center;}
-  .cnode .idx{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--teal);display:block;margin-bottom:4px;}
-  .cnode .t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(0.76rem,2.4vw,0.9rem);line-height:1.25;color:var(--text);}
-  .cycle-legend{list-style:none;margin:0;padding:0;}
-  .cycle-legend li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line);}
-  .cycle-legend li:last-child{border-bottom:1px solid var(--line);}
-  .cycle-legend .n{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--teal);}
-  .cycle-legend h4{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 5px;color:var(--text);}
-  .cycle-legend p{font-size:0.9rem;color:var(--dim);margin:0;line-height:1.55;}
-
-  .uc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  @media (max-width:880px){.uc-grid{grid-template-columns:1fr 1fr;}}
-  @media (max-width:560px){.uc-grid{grid-template-columns:1fr;}}
-  .uc-card{
-    background:var(--panel);border:1px solid var(--line);border-radius:12px;
-    padding:28px 24px;transition:border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .uc-card:hover{border-color:var(--line-2);box-shadow:0 6px 20px rgba(18,22,31,0.05);transform:translateY(-2px);}
-  .uc-icon{
-    width:34px;height:34px;border-radius:9px;
-    background:var(--panel-2);display:flex;align-items:center;justify-content:center;
-    margin-bottom:16px;
-  }
-  .uc-icon svg{width:17px;height:17px;stroke:var(--text);}
-  .uc-tag{
-    font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;
-    text-transform:uppercase;color:var(--gold);margin-bottom:14px;
-  }
-  .uc-card h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.08rem;margin:0 0 10px;}
-  .uc-card p{font-size:0.9rem;line-height:1.6;color:var(--dim);margin:0;}
-
-  .about-grid{display:grid;grid-template-columns:0.85fr 1.3fr;gap:56px;align-items:center;}
-  @media (max-width:820px){.about-grid{grid-template-columns:1fr;}}
-  .avatar{
-    width:100px;height:100px;border-radius:50%;
-    background:var(--grad);display:flex;align-items:center;justify-content:center;
-    font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#fff;
-    margin-bottom:20px;
-  }
-  .about-copy p{font-size:1rem;line-height:1.7;color:var(--dim);margin:0 0 16px;}
-  .stat-row{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap;}
-  .stat .v{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);}
-  .stat .l{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.04em;}
-
-  .cta-band{position:relative;text-align:center;padding:110px 0;overflow:hidden;border-top:1px solid var(--line);}
-  .cta-band h2{margin-bottom:18px;color:var(--text);}
-  .cta-band p{color:var(--dim);max-width:44ch;margin:0 auto 36px;font-size:1.02rem;line-height:1.6;}
-  .cta-band .cta-actions{display:flex;flex-direction:column;align-items:center;gap:16px;}
-  .cta-band .cta-phone{
-    font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--dim);
-    text-decoration:none;
-  }
-  .cta-band .cta-phone:hover{color:var(--text);}
-
-  footer{
-    border-top:1px solid var(--line);padding:56px 0 32px;
-  }
-  .footer-top{
-    display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;
-    padding-bottom:36px;margin-bottom:24px;border-bottom:1px solid var(--line);
-  }
-  .footer-brand .logo{margin-bottom:10px;}
-  .footer-brand p{color:var(--dim);font-size:0.9rem;line-height:1.6;max-width:34ch;margin:0;}
-  .footer-contact{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
-  .footer-contact a{
-    text-decoration:none;color:var(--text);font-weight:600;font-size:0.95rem;
-    font-family:'Space Grotesk',sans-serif;
-  }
-  .footer-contact a:hover{color:var(--blue);}
-  .footer-contact .label{
-    font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;
-    text-transform:uppercase;color:var(--dim-2);
-  }
-  .footer-bottom{
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-    font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--dim-2);
-  }
-</style>
-</head>
-<body>
-
-<header class="nav" id="top">
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top"><span class="logo-dot"></span>Fixxovate</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#unlock">What you get</a>
-      <a href="#process">Process</a>
-      <a href="#solutions">Where it fits</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="nav-right">
-      <a class="nav-cta" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation&body=Hi%20Irfan%2C%0A%0AI%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20automating%20our%20business%20processes.%0A%0A">Book a call</a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-nav" id="mobileNav">
-    <div class="wrap mobile-nav-inner">
-      <a href="#unlock">What you get</a>
-      <a href="#process">Process</a>
-      <a href="#solutions">Where it fits</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a class="btn-primary" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation">Book a 15-minute call</a>
-    </div>
-  </div>
-</header>
-
-<section class="hero" style="border-top:none;">
-  <div class="glow"></div>
-  <div class="wrap hero-inner">
-    <p class="eyebrow">End-to-end business process automation for UAE SMEs</p>
-    <h1 class="headline">We map your whole business.<br><span class="grad-text">Then automate what's slowing it down.</span></h1>
-    <p class="sub">Sales, inventory, HR, purchasing, finance, customer support — every department has its own manual bottlenecks. We study how your business actually runs from end to end, then build and train your team on the AI tools that fix it.</p>
-    <div class="hero-ctas">
-      <a class="btn-primary" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation&body=Hi%20Irfan%2C%0A%0AI%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20automating%20our%20business%20processes.%0A%0A">Book a 15-minute call</a>
-      <a class="btn-ghost" href="#process">See our process</a>
-    </div>
-    <div class="hero-depts">
-      <span>Sales</span><span>Inventory</span><span>HR</span><span>Purchasing</span><span>Finance</span><span>Support</span>
-    </div>
-  </div>
-</section>
-
-<section id="unlock">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker">What we unlock</p>
-      <h2>Four things a mapped business gives you back</h2>
-    </div>
-    <div class="unlock-grid reveal">
-      <div class="unlock-item">
-        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>Time back</h3>
-        <p>Hours spent on repetitive follow-ups and manual handoffs returned to the people who should be running the business.</p>
-      </div>
-      <div class="unlock-item">
-        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
-        <h3>Full visibility</h3>
-        <p>A clear, current view across every function — orders, stock, staff, follow-ups — instead of scattered spreadsheets and memory.</p>
-      </div>
-      <div class="unlock-item">
-        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>Fewer errors</h3>
-        <p>Manual re-entry between systems and departments is where mismatches start. Automated handoffs close that gap.</p>
-      </div>
-      <div class="unlock-item">
-        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
-        <h3>Continuity</h3>
-        <p>The tools we build keep working day to day — and your team is trained to run them without leaning on us.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cycle-section" id="process">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker">How we work</p>
-      <h2>A four-step process, not a guessing game</h2>
-      <p>We don't start with tools. We start by understanding your business, then work outward to the automation that actually fits it.</p>
-    </div>
-    <div class="cycle-layout reveal">
-      <div class="cycle-wheel">
-        <div class="cycle-center"><div class="dot"></div><div class="lbl">Fixxovate<br>Process</div></div>
-        <div class="cnode" style="left:50%; top:9%;"><span class="idx">01</span><div class="t">Discovery meeting</div></div>
-        <div class="cnode" style="left:88%; top:50%;"><span class="idx">02</span><div class="t">Opportunity analysis</div></div>
-        <div class="cnode" style="left:50%; top:91%;"><span class="idx">03</span><div class="t">Build &amp; implement</div></div>
-        <div class="cnode" style="left:12%; top:50%;"><span class="idx">04</span><div class="t">Training &amp; handover</div></div>
-      </div>
-      <ul class="cycle-legend">
-        <li><span class="n">01</span><div><h4>Discovery meeting</h4><p>We sit with the people who actually run your operations — sales, purchasing, HR, finance, whichever functions apply — and map how the business works end to end, step by step.</p></div></li>
-        <li><span class="n">02</span><div><h4>Opportunity analysis</h4><p>From that map, we identify exactly where time, money, and accuracy are being lost, and rank the opportunities by impact and ease of implementation.</p></div></li>
-        <li><span class="n">03</span><div><h4>Build &amp; implement</h4><p>We select and set up the right AI tools for each opportunity, connected to the systems your team already uses — no rip-and-replace.</p></div></li>
-        <li><span class="n">04</span><div><h4>Training &amp; handover</h4><p>We train your team to use and manage the new tools directly, so the system keeps running confidently without depending on us.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="solutions">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker">Where automation fits</p>
-      <h2>Across every part of the business — not just one department</h2>
-    </div>
-    <div class="uc-grid reveal">
-      <div class="uc-card">
-        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 12l4-4 4 3 6-7 4 4"/></svg></div>
-        <div class="uc-tag">Sales &amp; CRM</div>
-        <h3>Lead capture &amp; follow-up</h3>
-        <p>Inquiries routed and logged automatically, with follow-ups sent on schedule so leads stop going cold.</p>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
-        <div class="uc-tag">Inventory &amp; supply</div>
-        <h3>Stock &amp; reorder alerts</h3>
-        <p>Automatic tracking of stock levels and supplier lead times, with alerts before you run short or overorder.</p>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
-        <div class="uc-tag">Finance &amp; accounts</div>
-        <h3>Invoicing &amp; collections</h3>
-        <p>Invoices generated on schedule, receivables followed up automatically, and payments reconciled without manual entry.</p>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5.5 5.5"/></svg></div>
-        <div class="uc-tag">HR &amp; payroll</div>
-        <h3>People operations</h3>
-        <p>Onboarding, leave requests, and payroll paperwork handled without a growing team leaning on one inbox.</p>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4V5z"/></svg></div>
-        <div class="uc-tag">Customer support</div>
-        <h3>Inbox &amp; inquiry triage</h3>
-        <p>Incoming mail and messages read, ranked by urgency, and drafted for reply — nothing important sits for days.</p>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V10M11 20V4M18 20v-7"/></svg></div>
-        <div class="uc-tag">Reporting</div>
-        <h3>Live dashboards</h3>
-        <p>A single, current view of the numbers that matter to you — built once, updated automatically from your own systems.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about-grid reveal">
-    <div>
-      <div class="avatar"></div>
-    </div>
-    <div class="about-copy">
-      <p>Before Fixxovate, I worked closely with SME operations across finance, procurement, and day-to-day business processes — watching the same pattern repeat across every function: good people, doing repetitive work by hand, because nobody had mapped a better way.</p>
-      <p>Fixxovate exists to do that mapping properly, then build AI tools around your actual operation — sales, inventory, HR, purchasing, finance, support — not a generic template, and train your team so the system is genuinely yours to run.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="v">4</div><div class="l">Step Process</div></div>
-        <div class="stat"><div class="v">UAE</div><div class="l">SME Focus</div></div>
-        <div class="stat"><div class="v">E2E</div><div class="l">Every Department</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="cta-band dark-section reveal">
-  <div class="glow" style="top:-260px;"></div>
-  <div class="wrap" style="position:relative;">
-    <h2>Let's map where your business is losing time.</h2>
-    <p>Fifteen minutes, no obligation. Tell us how your operations actually run, and we'll show you where automation fits.</p>
-    <div class="cta-actions">
-      <a class="btn-primary" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation&body=Hi%20Irfan%2C%0A%0AI%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20automating%20our%20business%20processes.%0A%0A">Email irfan@fixxovate.com</a>
-      <a class="cta-phone" href="tel:+971557290529">or call +971 55 729 0529</a>
-    </div>
-  </div>
-</div>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="logo"><span class="logo-dot"></span>Fixxovate</div>
-        <p>End-to-end business process automation for UAE SMEs — sales, inventory, HR, purchasing, finance, and support, mapped and automated as one system.</p>
-      </div>
-      <div class="footer-contact">
-        <span class="label">Email</span>
-        <a href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation">irfan@fixxovate.com</a>
-        <span class="label" style="margin-top:8px;">Phone</span>
-        <a href="tel:+971557290529">+971 55 729 0529</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Fixxovate. Based in the UAE.</span>
-      <span>irfan@fixxovate.com · +971 55 729 0529</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var toggle = document.getElementById('navToggle');
-  var panel = document.getElementById('mobileNav');
-  if(toggle && panel){
-    toggle.addEventListener('click', function(){
-      var open = panel.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    panel.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){
-        panel.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = document.querySelectorAll('.reveal');
-  if(!reduceMotion && 'IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in-view'); });
-  }
-})();
+<!DOCTYPE html><html lang="en" class="scroll-smooth scroll-pt-24"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fixxovate maps how your UAE SME operates, automates the bottlenecks across sales, inventory, finance and HR, and trains your team to run it.">
+  <title>Fixxovate — End-to-End Business Process Automation for UAE SMEs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D7488',
+        'brand-orange': '#E05A1B',
+        'success': '#0F766E',
+        'light-primary': '#00374F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A4F6E',
+        'light-on-primary-container': '#8AC0E4',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE7031',
+        'light-on-secondary-container': '#5E1D00',
+        'light-tertiary': '#4A2C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#684104',
+        'light-on-tertiary-container': '#E6AF6B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#0E1D27',
+        'light-surface': '#F6FAFF',
+        'light-surface-dim': '#CCDCEA',
+        'light-surface-bright': '#F6FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBF5FF',
+        'light-surface-container': '#E0F0FE',
+        'light-surface-container-high': '#DAEAF8',
+        'light-surface-container-highest': '#D5E4F3',
+        'light-on-surface': '#0E1D27',
+        'light-surface-variant': '#DDE3EA',
+        'light-on-surface-variant': '#41484D',
+        'light-outline': '#71787E',
+        'light-outline-variant': '#C0C7CE',
+        'light-inverse-surface': '#24323D',
+        'light-inverse-on-surface': '#E5F2FF',
+        'light-inverse-primary': '#97CDF2',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#97CDF2',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#0A4F6E',
+        'dark-on-primary-container': '#8AC0E4',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#C34601',
+        'dark-on-secondary-container': '#FFF1ED',
+        'dark-tertiary': '#F5BC77',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#684104',
+        'dark-on-tertiary-container': '#E6AF6B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#06151F',
+        'dark-on-background': '#D5E4F3',
+        'dark-surface': '#06151F',
+        'dark-surface-dim': '#06151F',
+        'dark-surface-bright': '#2C3B46',
+        'dark-surface-container-lowest': '#021019',
+        'dark-surface-container-low': '#0E1D27',
+        'dark-surface-container': '#12212B',
+        'dark-surface-container-high': '#1D2C36',
+        'dark-surface-container-highest': '#283641',
+        'dark-on-surface': '#D5E4F3',
+        'dark-surface-variant': '#41484D',
+        'dark-on-surface-variant': '#C0C7CE',
+        'dark-outline': '#8B9298',
+        'dark-outline-variant': '#41484D',
+        'dark-inverse-surface': '#D5E4F3',
+        'dark-inverse-on-surface': '#24323D',
+        'dark-inverse-primary': '#2A6484',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Mulish:wght@700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
 
-</body>
-</html>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6KcruxgJOY1evdB6sOj9hr_5Z9R8FMgVcA4pcXtxMg5v61xCdXdQf9JsvFcS5THhWCqDGQpYf9JKblT08L_EPGmlOktfA3_OML0PMuMiE8YbjvgYzYW143MUZ1qz1W0LeKFE6CruXMKYysh8YJQDVSA_YtHnMy4XBy24YcNcB8PZ0mLEIi8McMteh_soMP8HO3gP53kto93tJ5Xft7UheM2szEWks6zvfxnz_alatqEgnmCW6LsRyvKIu" alt="Fixxovate logo" class="w-11 h-11 rounded-full object-contain bg-light-surface-container-lowest">
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary leading-none">Fixxovate</span>
+          <span data-design-text-token="label-sm" class="hidden sm:block font-label text-label-sm text-light-on-surface-variant uppercase">UAE SME Automation</span>
+        </div>
+      </a>
 
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8">
+        <a href="#why" class="font-body text-body-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Why Fixxovate</a>
+        <a href="#process" class="font-body text-body-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Our process</a>
+        <a href="#solutions" class="font-body text-body-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Where it fits</a>
+        <a href="#results" class="font-body text-body-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">UAE results</a>
+        <a href="#about" class="font-body text-body-sm font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#book" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">Book a call</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero: Problem Question -> Inner Thought -> Fixxovate Solution + Live Business Map -->
+    <section class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Narrative Column -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">End-to-End Automation for UAE SMEs</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+            How many hours did your team lose this week to manual handoffs and scattered spreadsheets?
+          </h1>
+
+          <!-- The "What you must be thinking" bridge -->
+          <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">psychology_alt</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                You’re probably thinking: “We need to fix this—but who has the time to test every new tool?”
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              You’re busy running a business, not evaluating a new AI app every week. That’s our job. We map how your company actually operates, automate the bottlenecks costing you time and margin, and train your team to run it—without disrupting the systems you already rely on.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#book" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-secondary">Book your 15-minute call</span>
+            </a>
+
+            <a href="#process" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">See our 4-step process</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-light-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              No rip-and-replace
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              Built around your current tools
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              Full team training &amp; handover
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Visual Column: Mapped Business Flow Preview -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Connected Operation Map</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">One system across every department</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm uppercase tabular-nums">Live Flow</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <!-- Node 1 -->
+              <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_search</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sales &amp; CRM</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WhatsApp &amp; web leads logged and followed up</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-success tabular-nums shrink-0">Auto-routed</span>
+              </div>
+
+              <!-- Node 2 -->
+              <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Inventory &amp; Purchasing</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stock thresholds &amp; supplier PO alerts</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-success tabular-nums shrink-0">0 stockouts</span>
+              </div>
+
+              <!-- Node 3 -->
+              <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finance &amp; Collections</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Scheduled invoicing &amp; payment reminders</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-light-secondary tabular-nums shrink-0">-8 hrs/wk</span>
+              </div>
+
+              <!-- Node 4 -->
+              <div class="p-4 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Owner Live Dashboard</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Cash, orders, stock &amp; team SLA in one view</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-primary-container uppercase shrink-0">Real-time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: Why Fixxovate / What We Unlock -->
+    <section id="why" class="py-16 lg:py-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">What you unlock</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+            You run the business. We remove the manual drag.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            New AI tools launch every week, yet most SMEs are still stuck copying data between WhatsApp, email, and Excel. Mapping your operation unlocks four immediate returns:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Time back every week</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Hours spent chasing status updates, retyping orders, and sending manual follow-ups return to the people growing your business.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Full cross-team visibility</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              One live, accurate view across orders, stock, staff, and receivables—replacing guesswork, memory, and scattered spreadsheets.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fewer costly errors</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Manual re-entry between departments is where pricing mistakes and missed invoices begin. Automated handoffs close that gap.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Team-owned continuity</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Every workflow we build keeps running day to day—and your staff is trained hands-on to own it without depending on us.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Step Process -->
+    <section id="process" class="py-16 lg:py-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">How we work</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              A four-step process—never tool guesswork
+            </h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+            We never start by pitching software. We start by understanding how your business actually runs, then build outward.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">STEP 01</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Discovery meeting</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              We sit with the people running your operations—sales, purchasing, HR, and finance—and map every workflow end to end.
+            </p>
+          </div>
+
+          <div class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">STEP 02</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Opportunity analysis</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              We pinpoint where time, margin, and accuracy are leaking, then rank each fix by business impact and speed to deploy.
+            </p>
+          </div>
+
+          <div class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">STEP 03</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Build &amp; implement</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              We configure and connect the right AI tools directly into the systems your team already uses—zero rip-and-replace.
+            </p>
+          </div>
+
+          <div class="h-full p-6 rounded-lg bg-light-primary text-light-on-primary flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container tabular-nums">STEP 04</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">Training &amp; handover</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
+              We train your team hands-on so they run the new workflows with confidence—and full ownership from day one.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Where Automation Fits -->
+    <section id="solutions" class="py-16 lg:py-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Where automation fits</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+            Across every department—not just one isolated fix
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Sales &amp; CRM</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Lead capture &amp; follow-up</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Inquiries from WhatsApp, email, and web forms are logged and routed automatically, with scheduled follow-ups so no lead goes cold.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Inventory &amp; Supply</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Stock &amp; reorder alerts</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Real-time tracking of stock levels and supplier lead times, triggering reorder drafts before you run short or over-order.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Finance &amp; Accounts</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Invoicing &amp; collections</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Invoices issued on schedule, overdue receivables followed up politely, and payments reconciled without manual spreadsheet entry.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">HR &amp; Payroll</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">People operations</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Onboarding checklists, leave approvals, visa-expiry reminders, and payroll prep handled cleanly without leaning on a single inbox.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Customer Support</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inbox &amp; inquiry triage</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Incoming mail and messages read, ranked by urgency, and drafted for fast team approval—so nothing important waits for days.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Reporting</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Live executive dashboards</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              A single, current view of the numbers that matter—built once and updated automatically from your own systems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: UAE SME Impact Snapshots -->
+    <section id="results" class="py-16 lg:py-20 bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Real operational outcomes</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+            What changes when bottlenecks are mapped and automated
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">Dubai Wholesale · 38 Staff</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-secondary tabular-nums">14 hrs/wk</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Reclaimed by connecting WhatsApp order intake directly to live stock checks and automated Zoho invoicing.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-light-outline-variant font-label text-label-sm text-light-on-surface-variant uppercase">
+              Sales → Inventory → Finance
+            </div>
+          </article>
+
+          <article class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">Abu Dhabi Services · 22 Staff</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-secondary tabular-nums">2.4x faster</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Quote-to-collection cycle after automating client follow-ups, milestone alerts, and receivables tracking.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-light-outline-variant font-label text-label-sm text-light-on-surface-variant uppercase">
+              CRM → Collections → Reporting
+            </div>
+          </article>
+
+          <article class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">Sharjah B2B Trading · 16 Staff</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-secondary tabular-nums">Zero</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Missed supplier reorders or visa renewal deadlines once purchasing alerts and HR compliance workflows were unified.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-light-outline-variant font-label text-label-sm text-light-on-surface-variant uppercase">
+              Purchasing → HR → Owner View
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: About Founder / Credibility -->
+    <section id="about" class="py-16 lg:py-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Why we built Fixxovate</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+            Built inside SME finance, procurement, and operations
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Before Fixxovate, I worked closely with SME operations across finance, procurement, and daily workflows—watching the same pattern repeat everywhere: capable people stuck doing repetitive work by hand because nobody had mapped a better way.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Fixxovate exists to map your business properly, build practical AI tools around your real operation—never a generic template—and train your team so the system is genuinely yours to run.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+          <div class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-between gap-4">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Structured Methodology</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tabular-nums">4-Step Process</span>
+          </div>
+          <div class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-between gap-4">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regional Specialization</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">UAE SME Focus</span>
+          </div>
+          <div class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-between gap-4">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Full Operational Scope</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">Every Department</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: High-Converting Discovery Call & Bottleneck Intake -->
+    <section id="book" class="py-16 lg:py-20 bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left Pitch -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container uppercase">15-Minute Operational Audit</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-primary text-balance">
+            Give us 15 minutes. We’ll show you where your business is losing time.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty">
+            No pitch deck, no obligation. Walk us through one operational bottleneck, and we’ll show you how to automate it around the tools your team already uses.
+          </p>
+
+          <div class="flex flex-col gap-3 pt-2 border-t border-light-primary-container">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-on-primary-container text-title-lg" aria-hidden="true">mail</span>
+              <a href="mailto:irfan@fixxovate.com?subject=15-minute%20operational%20audit" class="font-body text-body-md text-light-on-primary hover:underline">irfan@fixxovate.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-on-primary-container text-title-lg" aria-hidden="true">call</span>
+              <a href="tel:+971557290529" class="font-body text-body-md text-light-on-primary hover:underline tabular-nums">+971 55 729 0529</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Intake Card -->
+        <div class="lg:col-span-7">
+          <div class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-6 lg:p-8 border border-light-outline-variant">
+            <form id="booking-form" class="flex flex-col gap-6">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">1. Where is the biggest manual bottleneck right now?</span>
+                <div class="flex flex-wrap gap-2" id="bottleneck-chips">
+                  <button type="button" data-area="Sales &amp; Lead Follow-up" aria-pressed="true" class="bottleneck-chip px-3.5 py-2 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-body text-body-sm font-semibold transition-colors duration-state-change">Sales &amp; Lead Follow-up</button>
+                  <button type="button" data-area="Inventory &amp; Purchasing" aria-pressed="false" class="bottleneck-chip px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary font-body text-body-sm font-semibold transition-colors duration-state-change">Inventory &amp; Purchasing</button>
+                  <button type="button" data-area="Invoicing &amp; Finance" aria-pressed="false" class="bottleneck-chip px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary font-body text-body-sm font-semibold transition-colors duration-state-change">Invoicing &amp; Finance</button>
+                  <button type="button" data-area="HR &amp; Admin" aria-pressed="false" class="bottleneck-chip px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary font-body text-body-sm font-semibold transition-colors duration-state-change">HR &amp; Admin</button>
+                  <button type="button" data-area="Full Business Mapping" aria-pressed="false" class="bottleneck-chip px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary font-body text-body-sm font-semibold transition-colors duration-state-change">Full Business Mapping</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Your name &amp; company</span>
+                  <input id="lead-name" type="text" required placeholder="e.g. Tariq, Gulfline Trading" class="w-full px-4 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary font-body text-body-md">
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Work email or UAE mobile</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-lg">mail</span>
+                    <input id="lead-contact" type="text" required placeholder="you@company.ae or +971..." class="w-full pl-10 pr-4 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary font-body text-body-md">
+                  </div>
+                </label>
+              </div>
+
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-secondary">Request 15-minute call</span>
+              </button>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
+                Irfan responds personally within 2 business hours (Sun–Fri, UAE).
+              </p>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="booking-confirmation" class="hidden flex-col gap-4 py-6 text-center items-center">
+              <span class="w-12 h-12 rounded-full bg-light-surface-container text-success inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+              </span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Request ready for Irfan</h3>
+              <p id="confirmation-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md"></p>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a id="mailto-fallback" href="mailto:irfan@fixxovate.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Open in Email App</a>
+                <button type="button" id="reset-booking" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-lg">Edit details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6KcruxgJOY1evdB6sOj9hr_5Z9R8FMgVcA4pcXtxMg5v61xCdXdQf9JsvFcS5THhWCqDGQpYf9JKblT08L_EPGmlOktfA3_OML0PMuMiE8YbjvgYzYW143MUZ1qz1W0LeKFE6CruXMKYysh8YJQDVSA_YtHnMy4XBy24YcNcB8PZ0mLEIi8McMteh_soMP8HO3gP53kto93tJ5Xft7UheM2szEWks6zvfxnz_alatqEgnmCW6LsRyvKIu" alt="Fixxovate logo" class="w-9 h-9 rounded-full object-contain">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Fixxovate</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">© 2026 Fixxovate. Based in the UAE.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-body text-body-sm text-light-on-surface-variant">
+        <a href="mailto:irfan@fixxovate.com" class="hover:text-light-primary">irfan@fixxovate.com</a>
+        <a href="tel:+971557290529" class="hover:text-light-primary tabular-nums">+971 55 729 0529</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var selectedArea = 'Sales & Lead Follow-up';
+      var chips = document.querySelectorAll('.bottleneck-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedArea = chip.getAttribute('data-area') || selectedArea;
+          chips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            c.classList.add('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        });
+      });
+
+      var form = document.getElementById('booking-form');
+      var confirmation = document.getElementById('booking-confirmation');
+      var summary = document.getElementById('confirmation-summary');
+      var mailtoLink = document.getElementById('mailto-fallback');
+      var resetBtn = document.getElementById('reset-booking');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('lead-name').value || '').trim();
+          var contact = (document.getElementById('lead-contact').value || '').trim();
+          summary.textContent = 'Thanks, ' + name + '. We noted your focus area (' + selectedArea + ') and contact (' + contact + ').';
+          var subject = encodeURIComponent('15-min Automation Call — ' + selectedArea);
+          var body = encodeURIComponent('Hi Irfan,\n\nName & Company: ' + name + '\nContact: ' + contact + '\nPrimary Bottleneck: ' + selectedArea + '\n\nLooking forward to speaking.');
+          mailtoLink.setAttribute('href', 'mailto:irfan@fixxovate.com?subject=' + subject + '&body=' + body);
+          form.classList.add('hidden');
+          confirmation.classList.remove('hidden');
+          confirmation.classList.add('flex');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          confirmation.classList.add('hidden');
+          confirmation.classList.remove('flex');
+          form.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
 </body></html>
