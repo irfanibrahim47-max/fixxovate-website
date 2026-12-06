@@ -1,0 +1,575 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F3F5F8">
+<meta name="darkreader-lock">
+<title>Fixxovate — End-to-end business process automation for UAE SMEs</title>
+<meta name="description" content="Fixxovate maps and automates end-to-end business operations — sales, inventory, HR, purchasing, finance, and customer support — for UAE SMEs using applied AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fixxovate — End-to-end business process automation for UAE SMEs">
+<meta property="og:description" content="We map your whole business, then automate what's slowing it down. Sales, inventory, HR, purchasing, finance, and support — all in scope.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B6FE0'/%3E%3Cstop offset='0.55' stop-color='%231E9E85'/%3E%3Cstop offset='1' stop-color='%23C68A2E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='16' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F5F8;
+    --panel:#FFFFFF;
+    --panel-2:#EDF0F4;
+    --line: rgba(18,22,31,0.09);
+    --line-2: rgba(18,22,31,0.16);
+    --text:#12161F;
+    --dim:#5C6577;
+    --dim-2:#8A93A6;
+    --blue:#3B6FE0;
+    --teal:#1E9E85;
+    --gold:#C68A2E;
+    --grad: linear-gradient(120deg, var(--blue), var(--teal) 52%, var(--gold));
+    --radius:14px;
+  }
+  /* Defense in depth: if a user agent ignores `color-scheme: light only` below,
+     force the same light values under OS/browser dark mode so nothing silently
+     swaps to a dark palette outside the deliberate .dark-section blocks. */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#F3F5F8; --panel:#FFFFFF; --panel-2:#EDF0F4;
+      --line: rgba(18,22,31,0.09); --line-2: rgba(18,22,31,0.16);
+      --text:#12161F; --dim:#5C6577; --dim-2:#8A93A6;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;
+    color-scheme:light only;
+    background:#F3F5F8;
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}
+  }
+  ::selection{background:var(--blue);color:#fff;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- dark section theming ----------
+     Redeclares the same semantic variables (--bg, --panel, --text, --dim, ...)
+     scoped to .dark-section so every component inside it (buttons, tags,
+     borders, headings) automatically resolves to a light-on-dark palette.
+     This is the mechanism that prevents dark-on-dark text: nothing inside a
+     dark block ever reads var(--text) and gets a dark color. */
+  .dark-section{
+    --bg:#0B1220;
+    --panel:#121A2C;
+    --panel-2:#182238;
+    --line: rgba(255,255,255,0.12);
+    --line-2: rgba(255,255,255,0.24);
+    --text:#F5F7FB;
+    --dim:#AEB8CF;
+    --dim-2:#7C87A3;
+    background:var(--bg);
+    color:var(--text);
+  }
+
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(243,245,248,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:20px;}
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:1.2rem;
+    display:flex;align-items:center;gap:9px;
+    text-decoration:none;color:var(--text);
+    flex-shrink:0;
+  }
+  .logo-dot{width:9px;height:9px;border-radius:50%;background:var(--grad);flex-shrink:0;}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:0.9rem;font-weight:500;}
+  .nav-links a{text-decoration:none;color:var(--dim);transition:color 0.15s ease;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .nav-cta{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.85rem;font-weight:600;
+    text-decoration:none;color:#fff;
+    background:var(--grad);
+    padding:11px 20px;border-radius:6px;
+    white-space:nowrap;
+  }
+  .nav-toggle{
+    display:none;width:38px;height:38px;border-radius:6px;
+    border:1px solid var(--line-2);background:var(--panel);
+    align-items:center;justify-content:center;flex-direction:column;gap:4px;
+    cursor:pointer;padding:0;flex-shrink:0;
+  }
+  .nav-toggle span{width:16px;height:1.5px;background:var(--text);display:block;}
+  .mobile-nav{
+    display:none;max-height:0;overflow:hidden;
+    transition:max-height 0.25s ease;
+    border-top:1px solid var(--line);
+    background:var(--bg);
+  }
+  .mobile-nav.open{max-height:340px;}
+  .mobile-nav-inner{display:flex;flex-direction:column;gap:2px;padding-top:14px;padding-bottom:20px;}
+  .mobile-nav a{
+    text-decoration:none;color:var(--text);font-weight:500;font-size:0.95rem;
+    padding:12px 0;border-bottom:1px solid var(--line);
+  }
+  .mobile-nav .btn-primary{border:none;border-bottom:none;text-align:center;margin-top:12px;}
+  @media (max-width:820px){
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+    .mobile-nav{display:block;}
+  }
+
+  .hero{position:relative;padding:100px 0 84px;overflow:hidden;}
+  .glow{
+    position:absolute;top:-220px;left:50%;
+    transform:translateX(-50%);
+    width:900px;height:600px;
+    background:radial-gradient(closest-side, rgba(59,111,224,0.16), rgba(30,158,133,0.10) 45%, transparent 72%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;text-align:center;max-width:780px;margin:0 auto;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--teal);
+    border:1px solid var(--line-2);
+    display:inline-block;padding:7px 14px;border-radius:100px;
+    margin-bottom:30px;
+    background:var(--panel);
+  }
+  h1.headline{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:clamp(2.2rem,5.4vw,3.5rem);
+    line-height:1.1;letter-spacing:-0.015em;
+    margin:0 0 24px;
+  }
+  .headline .grad-text{
+    color:var(--blue);
+    background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .sub{
+    font-size:1.08rem;line-height:1.65;color:var(--dim);
+    max-width:56ch;margin:0 auto 40px;
+  }
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+  .btn-primary{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;
+    color:#fff;background:var(--grad);
+    text-decoration:none;padding:15px 26px;border-radius:6px;
+    display:inline-block;
+  }
+  .btn-ghost{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;
+    color:var(--text);text-decoration:none;
+    border:1px solid var(--line-2);padding:14px 25px;border-radius:6px;
+    display:inline-block;
+  }
+  .hero-depts{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0;
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;
+    color:var(--dim-2);text-transform:uppercase;
+  }
+  .hero-depts span{padding:0 12px;position:relative;}
+  .hero-depts span:not(:last-child)::after{content:"·";position:absolute;right:-2px;color:var(--line-2);}
+
+  section{padding:100px 0;border-top:1px solid var(--line);}
+  @media (max-width:640px){section{padding:72px 0;}}
+  .section-head{max-width:62ch;margin:0 auto 56px;text-align:center;}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 14px;
+  }
+  h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.16;margin:0 0 16px;
+  }
+  .section-head p{color:var(--dim);font-size:1.02rem;line-height:1.6;margin:0;}
+
+  /* scroll-reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in-view{opacity:1;transform:none;}
+
+  .unlock-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  @media (max-width:920px){.unlock-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.unlock-grid{grid-template-columns:1fr;}}
+  .unlock-item{background:var(--panel);padding:32px 22px;transition:box-shadow 0.2s ease;}
+  .unlock-item:hover{box-shadow:0 10px 30px rgba(18,22,31,0.06);position:relative;z-index:1;}
+  .ring{
+    width:38px;height:38px;border-radius:50%;
+    border:1.5px solid var(--line-2);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;position:relative;
+  }
+  .ring::after{
+    content:"";position:absolute;inset:-1.5px;border-radius:50%;
+    background:var(--grad);opacity:0.14;
+  }
+  .ring svg{width:16px;height:16px;position:relative;stroke:var(--text);}
+  .unlock-item h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;margin:0 0 8px;}
+  .unlock-item p{font-size:0.88rem;line-height:1.55;color:var(--dim);margin:0;}
+
+  .cycle-section{background:var(--panel-2);}
+  .cycle-layout{display:grid;grid-template-columns:0.95fr 1.05fr;gap:60px;align-items:center;}
+  @media (max-width:880px){.cycle-layout{grid-template-columns:1fr;}}
+  .cycle-wheel{
+    position:relative;aspect-ratio:1/1;max-width:400px;width:100%;margin:0 auto;
+    border-radius:50%;border:1px dashed var(--line-2);background:var(--panel);
+    box-shadow:0 20px 50px rgba(18,22,31,0.07);
+  }
+  .cycle-wheel::before{
+    content:"";position:absolute;inset:14%;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(59,111,224,0.10), transparent 70%);
+  }
+  .cycle-center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;width:clamp(80px,26vw,120px);
+  }
+  .cycle-center .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);margin:0 auto 10px;}
+  .cycle-center .lbl{
+    font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--dim);line-height:1.4;
+  }
+  .cnode{position:absolute;transform:translate(-50%,-50%);width:clamp(96px,34vw,150px);text-align:center;}
+  .cnode .idx{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--teal);display:block;margin-bottom:4px;}
+  .cnode .t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(0.76rem,2.4vw,0.9rem);line-height:1.25;color:var(--text);}
+  .cycle-legend{list-style:none;margin:0;padding:0;}
+  .cycle-legend li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line);}
+  .cycle-legend li:last-child{border-bottom:1px solid var(--line);}
+  .cycle-legend .n{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--teal);}
+  .cycle-legend h4{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 5px;color:var(--text);}
+  .cycle-legend p{font-size:0.9rem;color:var(--dim);margin:0;line-height:1.55;}
+
+  .uc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:880px){.uc-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.uc-grid{grid-template-columns:1fr;}}
+  .uc-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:28px 24px;transition:border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .uc-card:hover{border-color:var(--line-2);box-shadow:0 6px 20px rgba(18,22,31,0.05);transform:translateY(-2px);}
+  .uc-icon{
+    width:34px;height:34px;border-radius:9px;
+    background:var(--panel-2);display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .uc-icon svg{width:17px;height:17px;stroke:var(--text);}
+  .uc-tag{
+    font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:14px;
+  }
+  .uc-card h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.08rem;margin:0 0 10px;}
+  .uc-card p{font-size:0.9rem;line-height:1.6;color:var(--dim);margin:0;}
+
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.3fr;gap:56px;align-items:center;}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr;}}
+  .avatar{
+    width:100px;height:100px;border-radius:50%;
+    background:var(--grad);display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#fff;
+    margin-bottom:20px;
+  }
+  .about-copy p{font-size:1rem;line-height:1.7;color:var(--dim);margin:0 0 16px;}
+  .stat-row{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap;}
+  .stat .v{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);}
+  .stat .l{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.04em;}
+
+  .cta-band{position:relative;text-align:center;padding:110px 0;overflow:hidden;border-top:1px solid var(--line);}
+  .cta-band h2{margin-bottom:18px;color:var(--text);}
+  .cta-band p{color:var(--dim);max-width:44ch;margin:0 auto 36px;font-size:1.02rem;line-height:1.6;}
+  .cta-band .cta-actions{display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .cta-band .cta-phone{
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--dim);
+    text-decoration:none;
+  }
+  .cta-band .cta-phone:hover{color:var(--text);}
+
+  footer{
+    border-top:1px solid var(--line);padding:56px 0 32px;
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;
+    padding-bottom:36px;margin-bottom:24px;border-bottom:1px solid var(--line);
+  }
+  .footer-brand .logo{margin-bottom:10px;}
+  .footer-brand p{color:var(--dim);font-size:0.9rem;line-height:1.6;max-width:34ch;margin:0;}
+  .footer-contact{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+  .footer-contact a{
+    text-decoration:none;color:var(--text);font-weight:600;font-size:0.95rem;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .footer-contact a:hover{color:var(--blue);}
+  .footer-contact .label{
+    font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--dim-2);
+  }
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--dim-2);
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="logo-dot"></span>Fixxovate</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#unlock">What you get</a>
+      <a href="#process">Process</a>
+      <a href="#solutions">Where it fits</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation&body=Hi%20Irfan%2C%0A%0AI%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20automating%20our%20business%20processes.%0A%0A">Book a call</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="wrap mobile-nav-inner">
+      <a href="#unlock">What you get</a>
+      <a href="#process">Process</a>
+      <a href="#solutions">Where it fits</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-primary" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation">Book a 15-minute call</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="glow"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">End-to-end business process automation for UAE SMEs</p>
+    <h1 class="headline">We map your whole business.<br><span class="grad-text">Then automate what's slowing it down.</span></h1>
+    <p class="sub">Sales, inventory, HR, purchasing, finance, customer support — every department has its own manual bottlenecks. We study how your business actually runs from end to end, then build and train your team on the AI tools that fix it.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation&body=Hi%20Irfan%2C%0A%0AI%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20automating%20our%20business%20processes.%0A%0A">Book a 15-minute call</a>
+      <a class="btn-ghost" href="#process">See our process</a>
+    </div>
+    <div class="hero-depts">
+      <span>Sales</span><span>Inventory</span><span>HR</span><span>Purchasing</span><span>Finance</span><span>Support</span>
+    </div>
+  </div>
+</section>
+
+<section id="unlock">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">What we unlock</p>
+      <h2>Four things a mapped business gives you back</h2>
+    </div>
+    <div class="unlock-grid reveal">
+      <div class="unlock-item">
+        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Time back</h3>
+        <p>Hours spent on repetitive follow-ups and manual handoffs returned to the people who should be running the business.</p>
+      </div>
+      <div class="unlock-item">
+        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <h3>Full visibility</h3>
+        <p>A clear, current view across every function — orders, stock, staff, follow-ups — instead of scattered spreadsheets and memory.</p>
+      </div>
+      <div class="unlock-item">
+        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Fewer errors</h3>
+        <p>Manual re-entry between systems and departments is where mismatches start. Automated handoffs close that gap.</p>
+      </div>
+      <div class="unlock-item">
+        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+        <h3>Continuity</h3>
+        <p>The tools we build keep working day to day — and your team is trained to run them without leaning on us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cycle-section" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">How we work</p>
+      <h2>A four-step process, not a guessing game</h2>
+      <p>We don't start with tools. We start by understanding your business, then work outward to the automation that actually fits it.</p>
+    </div>
+    <div class="cycle-layout reveal">
+      <div class="cycle-wheel">
+        <div class="cycle-center"><div class="dot"></div><div class="lbl">Fixxovate<br>Process</div></div>
+        <div class="cnode" style="left:50%; top:9%;"><span class="idx">01</span><div class="t">Discovery meeting</div></div>
+        <div class="cnode" style="left:88%; top:50%;"><span class="idx">02</span><div class="t">Opportunity analysis</div></div>
+        <div class="cnode" style="left:50%; top:91%;"><span class="idx">03</span><div class="t">Build &amp; implement</div></div>
+        <div class="cnode" style="left:12%; top:50%;"><span class="idx">04</span><div class="t">Training &amp; handover</div></div>
+      </div>
+      <ul class="cycle-legend">
+        <li><span class="n">01</span><div><h4>Discovery meeting</h4><p>We sit with the people who actually run your operations — sales, purchasing, HR, finance, whichever functions apply — and map how the business works end to end, step by step.</p></div></li>
+        <li><span class="n">02</span><div><h4>Opportunity analysis</h4><p>From that map, we identify exactly where time, money, and accuracy are being lost, and rank the opportunities by impact and ease of implementation.</p></div></li>
+        <li><span class="n">03</span><div><h4>Build &amp; implement</h4><p>We select and set up the right AI tools for each opportunity, connected to the systems your team already uses — no rip-and-replace.</p></div></li>
+        <li><span class="n">04</span><div><h4>Training &amp; handover</h4><p>We train your team to use and manage the new tools directly, so the system keeps running confidently without depending on us.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Where automation fits</p>
+      <h2>Across every part of the business — not just one department</h2>
+    </div>
+    <div class="uc-grid reveal">
+      <div class="uc-card">
+        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 12l4-4 4 3 6-7 4 4"/></svg></div>
+        <div class="uc-tag">Sales &amp; CRM</div>
+        <h3>Lead capture &amp; follow-up</h3>
+        <p>Inquiries routed and logged automatically, with follow-ups sent on schedule so leads stop going cold.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
+        <div class="uc-tag">Inventory &amp; supply</div>
+        <h3>Stock &amp; reorder alerts</h3>
+        <p>Automatic tracking of stock levels and supplier lead times, with alerts before you run short or overorder.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
+        <div class="uc-tag">Finance &amp; accounts</div>
+        <h3>Invoicing &amp; collections</h3>
+        <p>Invoices generated on schedule, receivables followed up automatically, and payments reconciled without manual entry.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5.5 5.5 0 0 1 5.5 5.5"/></svg></div>
+        <div class="uc-tag">HR &amp; payroll</div>
+        <h3>People operations</h3>
+        <p>Onboarding, leave requests, and payroll paperwork handled without a growing team leaning on one inbox.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4V5z"/></svg></div>
+        <div class="uc-tag">Customer support</div>
+        <h3>Inbox &amp; inquiry triage</h3>
+        <p>Incoming mail and messages read, ranked by urgency, and drafted for reply — nothing important sits for days.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V10M11 20V4M18 20v-7"/></svg></div>
+        <div class="uc-tag">Reporting</div>
+        <h3>Live dashboards</h3>
+        <p>A single, current view of the numbers that matter to you — built once, updated automatically from your own systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div>
+      <div class="avatar"></div>
+    </div>
+    <div class="about-copy">
+      <p>Before Fixxovate, I worked closely with SME operations across finance, procurement, and day-to-day business processes — watching the same pattern repeat across every function: good people, doing repetitive work by hand, because nobody had mapped a better way.</p>
+      <p>Fixxovate exists to do that mapping properly, then build AI tools around your actual operation — sales, inventory, HR, purchasing, finance, support — not a generic template, and train your team so the system is genuinely yours to run.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="v">4</div><div class="l">Step Process</div></div>
+        <div class="stat"><div class="v">UAE</div><div class="l">SME Focus</div></div>
+        <div class="stat"><div class="v">E2E</div><div class="l">Every Department</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band dark-section reveal">
+  <div class="glow" style="top:-260px;"></div>
+  <div class="wrap" style="position:relative;">
+    <h2>Let's map where your business is losing time.</h2>
+    <p>Fifteen minutes, no obligation. Tell us how your operations actually run, and we'll show you where automation fits.</p>
+    <div class="cta-actions">
+      <a class="btn-primary" href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation&body=Hi%20Irfan%2C%0A%0AI%27d%20like%20to%20book%20a%2015-minute%20call%20to%20discuss%20automating%20our%20business%20processes.%0A%0A">Email irfan@fixxovate.com</a>
+      <a class="cta-phone" href="tel:+971557290529">or call +971 55 729 0529</a>
+    </div>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-dot"></span>Fixxovate</div>
+        <p>End-to-end business process automation for UAE SMEs — sales, inventory, HR, purchasing, finance, and support, mapped and automated as one system.</p>
+      </div>
+      <div class="footer-contact">
+        <span class="label">Email</span>
+        <a href="mailto:irfan@fixxovate.com?subject=15-minute%20conversation">irfan@fixxovate.com</a>
+        <span class="label" style="margin-top:8px;">Phone</span>
+        <a href="tel:+971557290529">+971 55 729 0529</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fixxovate. Based in the UAE.</span>
+      <span>irfan@fixxovate.com · +971 55 729 0529</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('mobileNav');
+  if(toggle && panel){
+    toggle.addEventListener('click', function(){
+      var open = panel.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    panel.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+</body>
+</html>
+
+</body></html>
