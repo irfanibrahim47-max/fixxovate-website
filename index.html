@@ -210,8 +210,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- The "What you must be thinking" bridge -->
           <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">psychology_alt</span>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined shrink-0 mt-px text-light-secondary text-[22px]" aria-hidden="true">psychology_alt</span>
               <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
                 You’re probably thinking: “We need to fix this—but who has the time to test every new tool?”
               </span>
@@ -601,6 +601,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-light-on-primary-container text-title-lg" aria-hidden="true">call</span>
               <a href="tel:+971557290529" class="font-body text-body-md text-light-on-primary hover:underline tabular-nums">+971 55 729 0529</a>
             </div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-on-primary-container text-title-lg" aria-hidden="true">chat</span>
+              <a href="https://wa.me/971557290529" target="_blank" rel="noopener" class="font-body text-body-md text-light-on-primary hover:underline">WhatsApp us</a>
+            </div>
           </div>
         </div>
 
@@ -635,12 +639,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
-                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-secondary">Request 15-minute call</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-secondary">Send request on WhatsApp</span>
               </button>
 
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
-                Irfan responds personally within 2 business hours (Sun–Fri, UAE).
+                Opens WhatsApp with your details filled in — just tap Send. Irfan responds personally within 2 business hours (Sun–Fri, UAE).
               </p>
             </form>
 
@@ -649,10 +653,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-full bg-light-surface-container text-success inline-flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
               </span>
-              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Request ready for Irfan</h3>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Almost done: tap Send in WhatsApp</h3>
               <p id="confirmation-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md"></p>
               <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <a id="mailto-fallback" href="mailto:irfan@fixxovate.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Open in Email App</a>
+                <a id="whatsapp-link" href="https://wa.me/971557290529" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg">Open WhatsApp</a>
+                <a id="mailto-fallback" href="mailto:irfan@fixxovate.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Send by email instead</a>
                 <button type="button" id="reset-booking" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-lg">Edit details</button>
               </div>
             </div>
@@ -701,6 +706,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var confirmation = document.getElementById('booking-confirmation');
       var summary = document.getElementById('confirmation-summary');
       var mailtoLink = document.getElementById('mailto-fallback');
+      var whatsappLink = document.getElementById('whatsapp-link');
       var resetBtn = document.getElementById('reset-booking');
 
       if (form) {
@@ -708,7 +714,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           e.preventDefault();
           var name = (document.getElementById('lead-name').value || '').trim();
           var contact = (document.getElementById('lead-contact').value || '').trim();
-          summary.textContent = 'Thanks, ' + name + '. We noted your focus area (' + selectedArea + ') and contact (' + contact + ').';
+          summary.textContent = 'Thanks, ' + name + '. WhatsApp should have opened with your request (' + selectedArea + '). If it didn\'t, use the button below.';
+          var waText = 'Hi Irfan, I\'d like a 15-minute automation call.\n\nName & company: ' + name + '\nContact: ' + contact + '\nBiggest bottleneck: ' + selectedArea;
+          var waUrl = 'https://wa.me/971557290529?text=' + encodeURIComponent(waText);
+          whatsappLink.setAttribute('href', waUrl);
+          window.open(waUrl, '_blank', 'noopener');
           var subject = encodeURIComponent('15-min Automation Call — ' + selectedArea);
           var body = encodeURIComponent('Hi Irfan,\n\nName & Company: ' + name + '\nContact: ' + contact + '\nPrimary Bottleneck: ' + selectedArea + '\n\nLooking forward to speaking.');
           mailtoLink.setAttribute('href', 'mailto:irfan@fixxovate.com?subject=' + subject + '&body=' + body);
