@@ -1,6 +1,6 @@
 # Fixxovate Website
 
-Redesigned website for Fixxovate – end-to-end business process automation for UAE SMEs.
+Redesigned website for Fixxovate – end-to-end business process automation for UAE companies, from single site to multi-site group.
 
 ## About this project
 
